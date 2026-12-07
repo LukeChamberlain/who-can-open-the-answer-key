@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+state_directory=/var/lib/course-lab
+state_file="$state_directory/initialized"
+
+mkdir -p "$state_directory"
+
+if [[ ! -f "$state_file" ]]; then
+    lab-reset --yes
+fi
+
+exec "$@"

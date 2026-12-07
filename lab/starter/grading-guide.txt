@@ -1,0 +1,4 @@
+FICTIONAL GRADING GUIDE
+
+Award credit when the response correctly distinguishes file permissions from directory permissions.
+The instructor and TA may update this guide.

@@ -1,0 +1,5 @@
+FICTIONAL ANSWER KEY
+
+Practice question 1: Linux checks the permission class that matches the process identity.
+Practice question 2: Removing a file depends on permissions for its containing directory.
+Only the instructor should be able to read or change this file.

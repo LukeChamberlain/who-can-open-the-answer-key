@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "Role identities"
+for role in instructor ta student; do
+    id "$role"
+done
+
+echo
+echo "Course directory"
+find /srv/course-lab -maxdepth 3 -printf '%M  %-11u %-11g %p\n' | sort

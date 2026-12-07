@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+role="${1:-}"
+
+case "$role" in
+    instructor|ta|student)
+        ;;
+    *)
+        echo "Usage: as-role {instructor|ta|student} [command ...]" >&2
+        exit 2
+        ;;
+esac
+
+shift
+
+if [[ "$#" -eq 0 ]]; then
+    exec su --login "$role"
+fi
+
+exec runuser --user "$role" -- "$@"

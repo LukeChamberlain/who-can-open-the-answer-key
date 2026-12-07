@@ -1,0 +1,8 @@
+services:
+  lab:
+    build:
+      context: .
+    container_name: answer-key-lab
+    hostname: course-server
+    stdin_open: true
+    tty: true

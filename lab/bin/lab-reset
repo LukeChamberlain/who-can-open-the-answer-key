@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+lab_directory=/srv/course-lab
+starter_directory=/opt/course-lab-starter
+state_directory=/var/lib/course-lab
+
+if [[ "${1:-}" != "--yes" ]]; then
+    echo "This restores the original lab and removes your permission changes."
+    echo "Run 'lab-reset --yes' to continue."
+    exit 2
+fi
+
+if [[ "$lab_directory" != "/srv/course-lab" ]]; then
+    echo "Refusing to reset an unexpected path." >&2
+    exit 1
+fi
+
+mkdir -p "$lab_directory" "$state_directory"
+find "$lab_directory" -mindepth 1 -delete
+
+install -o root -g root -m 0644 "$starter_directory/handout.txt" "$lab_directory/handout.txt"
+install -o root -g root -m 0644 "$starter_directory/grading-guide.txt" "$lab_directory/grading-guide.txt"
+install -o root -g root -m 0644 "$starter_directory/answer-key.txt" "$lab_directory/answer-key.txt"
+chmod 0755 "$lab_directory"
+touch "$state_directory/initialized"
+
+echo "Restored the intentionally insecure starting configuration in $lab_directory."

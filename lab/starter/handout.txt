@@ -1,0 +1,4 @@
+CS 465 Practice Quiz
+
+This fictional practice quiz is available to everyone in the class.
+Students should explain how Linux evaluates owner, group, and other permissions.
